@@ -87,18 +87,35 @@
         visibility: collapse;
     }
 
-    /* Keep the page centered while allowing the last columns to scroll horizontally. */
+    /* Fit all four visible columns within the page, including Type. */
     .full-program-table {
         width: 100%;
         overflow-x: auto;
     }
 
     .full-program-table .waffle {
-        width: 1210px;
-        min-width: 1210px;
+        width: 100%;
+        min-width: 0;
         table-layout: fixed;
         outline: 1px solid #cfd3d7;
         outline-offset: -1px;
+    }
+
+    /* Override exported column widths; the six merged program columns share the remainder. */
+    .full-program-table .waffle .column-headers-background {
+        width: auto !important;
+    }
+
+    .full-program-table .waffle th[id="0C0"] {
+        width: clamp(60px, 8%, 90px) !important;
+    }
+
+    .full-program-table .waffle th[id="0C7"] {
+        width: clamp(80px, 12%, 140px) !important;
+    }
+
+    .full-program-table .waffle th[id="0C8"] {
+        width: clamp(56px, 7%, 80px) !important;
     }
 
     .full-program-table .waffle td {
@@ -106,7 +123,7 @@
         height: auto !important;
         overflow: visible !important;
         white-space: normal !important;
-        overflow-wrap: break-word;
+        overflow-wrap: anywhere;
         word-break: normal;
     }
 
@@ -192,6 +209,11 @@
         justify-content: flex-start;
         gap: 4px;
         margin-top: 5px;
+    }
+
+    .program-paper-tags .program-tag {
+        min-width: 0;
+        max-width: 100%;
     }
 
     .full-program-table .waffle td.s4 > br + span[style*="font-size:8pt"] {
